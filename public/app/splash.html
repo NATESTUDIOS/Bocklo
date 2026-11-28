@@ -1,15 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FDF9F0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1A2E24" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FDF9F0">
   <meta name="color-scheme" content="light dark">
 
   <title>BOCKLO — Everyday business, made simple</title>
 
-  <!-- PWA -->
   <link rel="manifest" href="/app/manifest.json">
   <link rel="icon" href="/assets/favicon.ico">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -18,7 +17,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="BOCKLO">
 
-  <!-- Theme initialization -->
   <script>
     (() => {
       const KEY = "bocklo-theme";
@@ -35,34 +33,24 @@
       const media = window.matchMedia("(prefers-color-scheme: dark)");
 
       const apply = () => {
-        const dark = media.matches;
         const theme = preference === "system"
-          ? (dark ? "dark" : "light")
+          ? (media.matches ? "dark" : "light")
           : preference;
 
         document.documentElement.dataset.theme = theme;
         document.documentElement.dataset.themePreference = preference;
         document.documentElement.style.colorScheme = theme;
 
-        const metaLight = document.querySelector('meta[name="theme-color"][media*="light"]');
-        const metaDark = document.querySelector('meta[name="theme-color"][media*="dark"]');
-        if (metaLight && metaDark) {
-          if (theme === "light") {
-            metaLight.setAttribute('content', '#FDF9F0');
-            metaDark.setAttribute('content', '#FDF9F0');
-          } else {
-            metaLight.setAttribute('content', '#1A2E24');
-            metaDark.setAttribute('content', '#1A2E24');
-          }
-        }
+        const color = theme === "dark" ? "#1A2E24" : "#FDF9F0";
+        document.querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", color);
       };
 
       apply();
-      media.addEventListener('change', apply);
+      media.addEventListener?.("change", apply);
     })();
   </script>
 
-  <!-- Service Worker -->
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
@@ -73,16 +61,12 @@
   </script>
 
   <style>
-    /* ---------- RESET & BASE ---------- */
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    /* ---------- COLOR TOKENS ---------- */
     :root {
       --forest-deep: #0B2A1E;
       --forest: #143D2B;
@@ -101,8 +85,11 @@
       --accent: #143D2B;
       --accent-soft: #E8FFB0;
       --line: #E6E0D4;
-      --scene: #F2EDE3;
-      --scene-floor: #F2EDE3;
+
+      /* Scene background matches page exactly */
+      --scene: #FDF9F0;
+      --scene-floor: #FDF9F0;
+
       --object: #FFFFFF;
       --shadow: rgba(11, 42, 30, .06);
       --shadow-strong: rgba(11, 42, 30, .12);
@@ -117,16 +104,18 @@
       --accent: #CFFF5C;
       --accent-soft: #2A4A36;
       --line: #2C4838;
-      --scene: #1F362A;
-      --scene-floor: #1F362A;
+
+      /* Scene background matches page exactly */
+      --scene: #1A2E24;
+      --scene-floor: #1A2E24;
+
       --object: #2A4A36;
       --shadow: rgba(0, 0, 0, .15);
       --shadow-strong: rgba(0, 0, 0, .25);
       --focus-ring: rgba(207, 255, 92, .4);
     }
 
-    html,
-    body {
+    html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
@@ -144,7 +133,6 @@
       overscroll-behavior: none;
     }
 
-    /* ---------- SPLASH CONTAINER ---------- */
     .splash {
       position: relative;
       width: 100%;
@@ -158,9 +146,11 @@
       animation: appear .8s ease both;
       padding: env(safe-area-inset-top) env(safe-area-inset-right)
         env(safe-area-inset-bottom) env(safe-area-inset-left);
+      background: var(--bg);
     }
 
-    /* ---------- BRAND ---------- */
+    /* BRAND */
+
     .brand {
       display: flex;
       flex-direction: column;
@@ -230,7 +220,6 @@
       color: var(--muted);
       letter-spacing: .6px;
       text-transform: uppercase;
-      transition: color .35s ease;
     }
 
     .loader {
@@ -241,7 +230,6 @@
       border-radius: 20px;
       overflow: hidden;
       position: relative;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, .04);
     }
 
     .loader::after {
@@ -252,10 +240,10 @@
       background: var(--accent);
       border-radius: inherit;
       animation: loading 1.6s cubic-bezier(.65, 0, .35, 1) infinite;
-      will-change: transform;
     }
 
-    /* ---------- BUSINESS SCENE ---------- */
+    /* BUSINESS SCENE */
+
     .business-scene {
       position: absolute;
       bottom: 0;
@@ -265,10 +253,10 @@
       min-height: 220px;
       max-height: 300px;
       overflow: hidden;
-      background: var(--scene);
+
+      /* No different shade or background gradient */
+      background: var(--bg);
       transition: background .35s ease;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 100%);
     }
 
     .scene-label {
@@ -283,36 +271,33 @@
       z-index: 2;
       text-transform: uppercase;
       opacity: .55;
+      pointer-events: none;
     }
+
+    /* Continuous horizontal animation */
 
     .moving-track {
       position: absolute;
       left: 0;
       bottom: 0;
-      width: 100%;
+      width: max-content;
       height: 100%;
-      will-change: transform;
       display: flex;
       align-items: flex-end;
+      will-change: transform;
+      animation: moveLeft 32s linear infinite;
     }
 
     .moving-track svg {
-      width: 100%;
+      display: block;
+      flex: 0 0 900px;
+      width: 900px;
       height: 100%;
       overflow: visible;
-      display: block;
     }
 
-    .objects {
-      animation: moveLeft 26s linear infinite;
-      will-change: transform;
-    }
+    /* SVG OBJECT STYLES */
 
-    .objects.second {
-      animation-delay: -13s;
-    }
-
-    /* ---------- SVG OBJECT STYLES ---------- */
     .object-card {
       fill: var(--object);
       stroke: var(--line);
@@ -368,34 +353,59 @@
       animation-delay: -1.6s;
     }
 
-    /* ---------- ANIMATIONS ---------- */
+    /* ANIMATIONS */
+
     @keyframes moveLeft {
-      from { transform: translateX(0); }
-      to { transform: translateX(-900px); }
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-900px);
+      }
     }
 
     @keyframes wheelRotate {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
     }
 
     @keyframes loading {
-      0% { transform: translateX(-130%); }
-      100% { transform: translateX(400%); }
+      0% {
+        transform: translateX(-130%);
+      }
+      100% {
+        transform: translateX(400%);
+      }
     }
 
     @keyframes logoFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
     }
 
     @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); opacity: .4; }
-      50% { transform: scale(1.08); opacity: .6; }
+      0%, 100% {
+        transform: scale(1);
+        opacity: .4;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: .6;
+      }
     }
 
     @keyframes appear {
@@ -403,7 +413,8 @@
       to { opacity: 1; }
     }
 
-    /* ---------- ACCESSIBILITY / MOTION ---------- */
+    /* ACCESSIBILITY */
+
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -412,7 +423,8 @@
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
       }
-      .objects,
+
+      .moving-track,
       .wheel,
       .floating,
       .logo,
@@ -422,7 +434,8 @@
       }
     }
 
-    /* ---------- RESPONSIVE TWEAKS ---------- */
+    /* RESPONSIVE */
+
     @media (max-height: 620px) {
       .brand {
         transform: translateY(-55px) scale(.85);
@@ -469,9 +482,9 @@
 </head>
 
 <body>
-  <main class="splash" role="status" aria-live="polite" aria-label="BOCKLO is loading">
+  <main class="splash" role="status" aria-live="polite"
+    aria-label="BOCKLO is loading">
 
-    <!-- BRAND -->
     <section class="brand">
       <div class="logo-wrap">
         <img
@@ -492,14 +505,14 @@
       <div class="loader" aria-hidden="true"></div>
     </section>
 
-    <!-- ANIMATED BUSINESS SCENE -->
     <section class="business-scene" aria-hidden="true">
-
       <div class="scene-label">Business in motion</div>
 
       <div class="moving-track">
 
-        <svg viewBox="0 0 900 180" preserveAspectRatio="xMidYMid meet" role="presentation">
+        <!-- SVG 1 -->
+        <svg viewBox="0 0 900 180"
+          preserveAspectRatio="xMidYMid meet">
 
           <defs>
             <g id="business-items">
@@ -510,8 +523,10 @@
                   rx="10" class="object-card"/>
                 <path d="M17 25 V15 C17 -3 48 -3 48 15 V25"
                   class="object-stroke"/>
-                <path d="M0 37 H65" stroke="var(--line)" stroke-width="2"/>
-                <circle cx="32" cy="58" r="9" class="object-accent"/>
+                <path d="M0 37 H65"
+                  stroke="var(--line)" stroke-width="2"/>
+                <circle cx="32" cy="58" r="9"
+                  class="object-accent"/>
               </g>
 
               <!-- PRODUCT BOX -->
@@ -537,7 +552,8 @@
 
                 <rect x="14" y="24" width="40" height="5"
                   rx="2" class="object-main"/>
-                <circle cx="76" cy="27" r="5" class="object-accent"/>
+                <circle cx="76" cy="27" r="5"
+                  class="object-accent"/>
 
                 <rect x="14" y="39" width="30" height="34"
                   rx="5" class="object-card"/>
@@ -548,7 +564,8 @@
 
                 <rect x="51" y="39" width="30" height="34"
                   rx="5" class="object-card"/>
-                <circle cx="66" cy="55" r="9" class="object-main"/>
+                <circle cx="66" cy="55" r="9"
+                  class="object-main"/>
                 <path d="M56 69 H77" class="product-line"/>
                 <path d="M57 77 H77" class="product-line"/>
 
@@ -571,10 +588,8 @@
                   class="object-stroke"/>
                 <path d="M23 66 L18 77 H78"
                   class="object-stroke"/>
-                <circle cx="31" cy="86" r="7"
-                  fill="var(--accent)"/>
-                <circle cx="69" cy="86" r="7"
-                  fill="var(--accent)"/>
+                <circle cx="31" cy="86" r="7" fill="var(--accent)"/>
+                <circle cx="69" cy="86" r="7" fill="var(--accent)"/>
                 <circle cx="31" cy="86" r="3"
                   fill="var(--bg)" class="wheel"/>
                 <circle cx="69" cy="86" r="3"
@@ -585,16 +600,13 @@
                   rx="3" class="object-main"/>
               </g>
 
-              <!-- BOTTLE PRODUCT -->
+              <!-- BOTTLE -->
               <g transform="translate(510 77)" class="floating">
                 <rect x="15" y="0" width="24" height="12"
                   rx="3" class="object-main"/>
-                <path d="M18 12 H36 V23
-                  Q47 30 47 43 V75
-                  Q47 84 38 84 H16
-                  Q7 84 7 75 V43
-                  Q7 30 18 23 Z"
-                  class="object-card"/>
+                <path d="M18 12 H36 V23 Q47 30 47 43 V75
+                  Q47 84 38 84 H16 Q7 84 7 75 V43
+                  Q7 30 18 23 Z" class="object-card"/>
                 <rect x="11" y="43" width="32" height="22"
                   rx="4" class="object-accent"/>
                 <path d="M19 53 H35" class="object-stroke"/>
@@ -619,22 +631,127 @@
                   class="object-card"/>
                 <path d="M21 29 V16 Q21 0 36 0 Q51 0 51 16 V29"
                   class="object-stroke"/>
-                <path d="M36 46 L42 58 L55 60 L45 69 L47 82 L36 75 L25 82 L27 69 L17 60 L30 58 Z"
+                <path d="M36 46 L42 58 L55 60 L45 69 L47 82
+                  L36 75 L25 82 L27 69 L17 60 L30 58 Z"
                   class="object-accent"/>
               </g>
 
             </g>
           </defs>
 
-          <!-- First continuous group -->
           <use href="#business-items" x="0" y="0"/>
-
-          <!-- Second group for seamless movement -->
-          <use href="#business-items" x="900" y="0"/>
-
         </svg>
-      </div>
 
+        <!-- SVG 2: identical copy for seamless scrolling -->
+        <svg viewBox="0 0 900 180"
+          preserveAspectRatio="xMidYMid meet">
+
+          <defs>
+            <g id="business-items-copy">
+
+              <g transform="translate(35 65)" class="floating">
+                <rect x="0" y="20" width="65" height="65"
+                  rx="10" class="object-card"/>
+                <path d="M17 25 V15 C17 -3 48 -3 48 15 V25"
+                  class="object-stroke"/>
+                <path d="M0 37 H65"
+                  stroke="var(--line)" stroke-width="2"/>
+                <circle cx="32" cy="58" r="9"
+                  class="object-accent"/>
+              </g>
+
+              <g transform="translate(140 87)" class="floating delay">
+                <path d="M0 15 L36 0 L72 15 L36 32 Z"
+                  class="object-card"/>
+                <path d="M0 15 V58 L36 76 V32 Z"
+                  class="object-card"/>
+                <path d="M72 15 V58 L36 76 V32 Z"
+                  class="object-card"/>
+                <path d="M36 32 V76" class="object-stroke"/>
+                <path d="M18 8 L54 24" class="object-stroke"/>
+              </g>
+
+              <g transform="translate(245 32)">
+                <rect x="0" y="0" width="94" height="145"
+                  rx="13" class="object-card"/>
+                <rect x="7" y="16" width="80" height="118"
+                  rx="5" fill="var(--bg)"/>
+                <rect x="32" y="7" width="30" height="3"
+                  rx="2" fill="var(--muted)"/>
+                <rect x="14" y="24" width="40" height="5"
+                  rx="2" class="object-main"/>
+                <circle cx="76" cy="27" r="5" class="object-accent"/>
+                <rect x="14" y="39" width="30" height="34"
+                  rx="5" class="object-card"/>
+                <rect x="21" y="45" width="16" height="19"
+                  rx="3" class="object-accent"/>
+                <path d="M19 69 H40 M20 77 H40" class="product-line"/>
+                <rect x="51" y="39" width="30" height="34"
+                  rx="5" class="object-card"/>
+                <circle cx="66" cy="55" r="9" class="object-main"/>
+                <path d="M56 69 H77 M57 77 H77" class="product-line"/>
+                <rect x="14" y="87" width="30" height="32"
+                  rx="5" class="object-card"/>
+                <path d="M21 108 L29 94 L37 108 Z" class="object-accent"/>
+                <path d="M20 124 H40" class="product-line"/>
+                <rect x="51" y="87" width="30" height="32"
+                  rx="5" class="object-card"/>
+                <rect x="60" y="94" width="13" height="14"
+                  rx="3" class="object-main"/>
+                <path d="M57 124 H77" class="product-line"/>
+              </g>
+
+              <g transform="translate(375 72)">
+                <path d="M0 0 H12 L23 66 H77 L89 20 H17"
+                  class="object-stroke"/>
+                <path d="M23 66 L18 77 H78" class="object-stroke"/>
+                <circle cx="31" cy="86" r="7" fill="var(--accent)"/>
+                <circle cx="69" cy="86" r="7" fill="var(--accent)"/>
+                <circle cx="31" cy="86" r="3" fill="var(--bg)" class="wheel"/>
+                <circle cx="69" cy="86" r="3" fill="var(--bg)" class="wheel"/>
+                <rect x="31" y="29" width="15" height="19"
+                  rx="3" class="object-accent"/>
+                <rect x="51" y="29" width="15" height="19"
+                  rx="3" class="object-main"/>
+              </g>
+
+              <g transform="translate(510 77)" class="floating">
+                <rect x="15" y="0" width="24" height="12"
+                  rx="3" class="object-main"/>
+                <path d="M18 12 H36 V23 Q47 30 47 43 V75
+                  Q47 84 38 84 H16 Q7 84 7 75 V43
+                  Q7 30 18 23 Z" class="object-card"/>
+                <rect x="11" y="43" width="32" height="22"
+                  rx="4" class="object-accent"/>
+                <path d="M19 53 H35" class="object-stroke"/>
+              </g>
+
+              <g transform="translate(600 85)" class="floating delay">
+                <rect x="0" y="18" width="54" height="53"
+                  rx="4" class="object-card"/>
+                <path d="M27 18 V71 M0 34 H54" class="object-stroke"/>
+                <rect x="65" y="0" width="52" height="71"
+                  rx="5" class="object-card"/>
+                <path d="M91 0 V71 M65 20 H117" class="object-stroke"/>
+                <path d="M77 37 H105" class="product-line"/>
+              </g>
+
+              <g transform="translate(760 75)" class="floating">
+                <path d="M8 29 H64 L59 91 H13 Z" class="object-card"/>
+                <path d="M21 29 V16 Q21 0 36 0 Q51 0 51 16 V29"
+                  class="object-stroke"/>
+                <path d="M36 46 L42 58 L55 60 L45 69 L47 82
+                  L36 75 L25 82 L27 69 L17 60 L30 58 Z"
+                  class="object-accent"/>
+              </g>
+
+            </g>
+          </defs>
+
+          <use href="#business-items-copy" x="0" y="0"/>
+        </svg>
+
+      </div>
     </section>
   </main>
 </body>
