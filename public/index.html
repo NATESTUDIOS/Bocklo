@@ -1,1018 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Afrevo AI | Your Smart Business Assistant</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* CSS Variables for Consistent Design System */
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary: #7c3aed;
-            --accent: #06d6a0;
-            --text-dark: #1e293b;
-            --text-light: #64748b;
-            --bg-light: #f8fafc;
-            --bg-white: #ffffff;
-            --border: #e2e8f0;
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 20px 50px -12px rgba(0, 0, 0, 0.15);
-            --radius: 12px;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        /* Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            color: var(--text-dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-            background-color: var(--bg-white);
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        section {
-            padding: 100px 0;
-        }
-
-        h1, h2, h3, h4, h5 {
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            letter-spacing: -0.02em;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        h3 {
-            font-size: 1.5rem;
-        }
-
-        p {
-            margin-bottom: 1.5rem;
-            color: var(--text-light);
-            font-size: 1.125rem;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px 32px;
-            font-weight: 600;
-            font-size: 1rem;
-            border-radius: var(--radius);
-            text-decoration: none;
-            transition: var(--transition);
-            cursor: pointer;
-            border: none;
-            gap: 8px;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-            box-shadow: var(--shadow);
-        }
-
-        .btn-primary:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--primary);
-            border: 2px solid var(--primary);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(37, 99, 235, 0.05);
-            transform: translateY(-2px);
-        }
-
-        .section-header {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 4rem;
-        }
-
-        .section-subtitle {
-            font-size: 1.125rem;
-            color: var(--text-light);
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-weight: 600;
-        }
-
-        /* Header Styles */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
-            transition: var(--transition);
-        }
-
-        .header-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 24px;
-        }
-
-        .logo {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--primary);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .logo span {
-            color: var(--secondary);
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 500;
-            transition: var(--transition);
-            position: relative;
-        }
-
-        nav a:hover {
-            color: var(--primary);
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: var(--transition);
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        .mobile-menu {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--text-dark);
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 180px 0 120px;
-            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdf4 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 50%;
-            height: 100%;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="%232563eb" opacity="0.03"/></svg>');
-            background-size: cover;
-        }
-
-        .hero-content {
-            max-width: 600px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            background: rgba(37, 99, 235, 0.1);
-            color: var(--primary);
-            padding: 8px 16px;
-            border-radius: 50px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero h1 {
-            margin-bottom: 1.5rem;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            margin-bottom: 2.5rem;
-            color: var(--text-light);
-        }
-
-        .hero-btns {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        /* Features Section */
-        .features {
-            background: var(--bg-white);
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .feature-card {
-            background: var(--bg-white);
-            border-radius: var(--radius);
-            padding: 2.5rem;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            border: 1px solid var(--border);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: linear-gradient(to bottom, var(--primary), var(--secondary));
-            transition: var(--transition);
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .feature-card:hover::before {
-            width: 8px;
-        }
-
-        .feature-icon {
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(37, 99, 235, 0.1);
-            color: var(--primary);
-            border-radius: 12px;
-            font-size: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .feature-card h3 {
-            margin-bottom: 1rem;
-        }
-
-        .feature-list {
-            list-style: none;
-        }
-
-        .feature-list li {
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .feature-list li::before {
-            content: '✓';
-            color: var(--accent);
-            font-weight: bold;
-        }
-
-        /* How It Works */
-        .how-it-works {
-            background: var(--bg-light);
-        }
-
-        .steps {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 2rem;
-            position: relative;
-        }
-
-        .steps::before {
-            content: '';
-            position: absolute;
-            top: 60px;
-            left: 10%;
-            right: 10%;
-            height: 2px;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            z-index: 0;
-        }
-
-        .step {
-            flex: 1;
-            min-width: 200px;
-            text-align: center;
-            padding: 2rem 1rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .step-number {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin: 0 auto 1.5rem;
-            box-shadow: var(--shadow);
-        }
-
-        /* Target Audience */
-        .audience {
-            background: var(--bg-white);
-        }
-
-        .audience-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .audience-item {
-            background: var(--bg-white);
-            padding: 1.5rem;
-            border-radius: var(--radius);
-            text-align: center;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            border: 1px solid var(--border);
-        }
-
-        .audience-item:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--primary);
-        }
-
-        /* Testimonials */
-        .testimonials {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: white;
-        }
-
-        .testimonials h2 {
-            color: white;
-        }
-
-        .testimonials .section-subtitle {
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .testimonial-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: var(--radius);
-            padding: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .testimonial-text {
-            font-style: italic;
-            margin-bottom: 1.5rem;
-            color: white;
-        }
-
-        .testimonial-author {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .author-avatar {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-        }
-
-        .author-info h4 {
-            margin-bottom: 0.25rem;
-            color: white;
-        }
-
-        .author-info p {
-            margin: 0;
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 0.875rem;
-        }
-
-        /* CTA Section */
-        .cta {
-            background: var(--bg-light);
-            text-align: center;
-        }
-
-        .cta-container {
-            max-width: 700px;
-            margin: 0 auto;
-            background: var(--bg-white);
-            padding: 4rem;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-        }
-
-        .cta h2 {
-            margin-bottom: 1.5rem;
-        }
-
-        .cta p {
-            margin-bottom: 2.5rem;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--text-dark);
-            color: white;
-            padding: 60px 0 30px;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        .footer-column h3 {
-            color: white;
-            margin-bottom: 1.5rem;
-            font-size: 1.25rem;
-        }
-
-        .footer-column ul {
-            list-style: none;
-        }
-
-        .footer-column ul li {
-            margin-bottom: 0.75rem;
-        }
-
-        .footer-column ul li a {
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .footer-column ul li a:hover {
-            color: white;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1.5rem;
-        }
-
-        .social-links a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            color: white;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .social-links a:hover {
-            background: var(--primary);
-            transform: translateY(-3px);
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 0.875rem;
-        }
-
-        /* Animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Responsive Styles */
-        @media (max-width: 1024px) {
-            h1 {
-                font-size: 3rem;
-            }
-            
-            h2 {
-                font-size: 2.25rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            section {
-                padding: 80px 0;
-            }
-            
-            h1 {
-                font-size: 2.5rem;
-            }
-            
-            h2 {
-                font-size: 2rem;
-            }
-            
-            .mobile-menu {
-                display: block;
-            }
-            
-            nav ul {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: var(--bg-white);
-                flex-direction: column;
-                padding: 1rem 0;
-                box-shadow: var(--shadow);
-                border-top: 1px solid var(--border);
-            }
-            
-            nav ul.show {
-                display: flex;
-            }
-            
-            nav ul li {
-                margin: 0;
-                padding: 0.75rem 2rem;
-            }
-            
-            .hero-btns {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            
-            .steps::before {
-                display: none;
-            }
-            
-            .cta-container {
-                padding: 2.5rem 1.5rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 2rem;
-            }
-            
-            h2 {
-                font-size: 1.75rem;
-            }
-            
-            .feature-card, .testimonial-card {
-                padding: 1.5rem;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082a1f">
+  <meta name="description" content="Bocklo is an AI-powered business operating system that connects your business and helps you create, run, automate and grow from one place.">
+  <title>Bocklo — Your business, in sync</title>
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="assets/icons/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,600;1,9..144,700;1,9..144,800;1,9..144,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root{--forest:#0f3d2e;--deep:#082a1f;--lime:#cfff5c;--lime-soft:#e8ffb0;--cream:#f3f6ee;--paper:#e9eee4;--ink:#102a20;--line:rgba(243,246,238,.2);--display:'Fraunces',Georgia,serif;--body:'Space Grotesk',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--deep);color:var(--cream);font-family:var(--body);-webkit-font-smoothing:antialiased}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:4px}.skip-link{position:absolute;top:-60px;left:20px;z-index:20;background:var(--lime);color:var(--deep);padding:12px 16px}.skip-link:focus{top:12px}.site-header{height:82px;padding:0 7.2vw;display:flex;align-items:center;justify-content:space-between;background:var(--deep);position:relative;z-index:5;border-bottom:1px solid rgba(243,246,238,.1)}.brand{font:900 30px/.8 var(--display);letter-spacing:-2px;text-decoration:none}.brand>span:first-child{color:var(--lime)}.brand-dot{color:var(--cream)}.site-nav{display:flex;align-items:center;gap:38px}.site-nav a{text-decoration:none;color:rgba(243,246,238,.76);font-size:13px;font-weight:500;transition:color .2s}.site-nav a:hover{color:var(--lime)}.site-nav .nav-cta{padding:12px 17px;background:var(--lime);border-radius:3px;color:var(--deep);font-weight:700}.nav-cta span{margin-left:12px}.nav-toggle{display:none}
+.hero{min-height:calc(100svh - 82px);padding:100px 7.2vw 52px;background:radial-gradient(ellipse at 72% 46%,#104333 0%,var(--deep) 53%);position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden}.hero-copy{position:relative;z-index:2;max-width:650px;padding-bottom:24px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);display:flex;gap:10px;align-items:center}.eyebrow-mark{font-size:18px}.hero h1{font:800 clamp(68px,9vw,132px)/.87 var(--display);letter-spacing:-.065em;margin:29px 0 27px}.hero h1 span{color:var(--lime);font-style:italic;font-weight:600}.hero-lede{max-width:480px;font-size:16px;line-height:1.75;color:rgba(243,246,238,.72)}.hero-actions{display:flex;align-items:center;gap:27px;margin-top:30px}.button{min-height:52px;padding:0 21px;display:inline-flex;align-items:center;justify-content:center;gap:25px;text-decoration:none;font-size:13px;font-weight:700;border-radius:3px;transition:transform .2s,background .2s,color .2s}.button:hover{transform:translateY(-3px)}.button-lime{background:var(--lime);color:var(--deep)}.button-lime:hover{background:#ddff8a}.text-link{font-size:12px;font-weight:600;text-decoration:none;color:var(--cream)}.text-link span{margin-left:8px;color:var(--lime)}.hero-proof{font-size:11px;color:rgba(243,246,238,.55);margin-top:38px;display:flex;align-items:center;gap:9px}.proof-dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 15px var(--lime)}.hero-art{width:min(38vw,480px);aspect-ratio:1;justify-self:center;position:relative;display:grid;place-items:center}.art-orbit{position:absolute;border:1px solid rgba(207,255,92,.13);border-radius:50%;inset:3%;animation:orbit 50s linear infinite}.orbit-two{inset:12%;border-style:dashed;animation-direction:reverse;animation-duration:80s}.block-grid{width:68%;display:grid;grid-template-columns:1fr 1fr;gap:12px;transform:rotate(-7deg);position:relative;z-index:1}.block{aspect-ratio:1;border-radius:17px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 23px 55px #061e1870;animation:rise .8s both cubic-bezier(.2,.9,.25,1)}.block span{font-size:10px;font-weight:700;opacity:.58}.block b{font:700 clamp(12px,1.2vw,17px) var(--body)}.block i{font-size:26px;font-style:normal;align-self:flex-end}.block-lime{background:var(--lime);color:var(--deep)}.block-cream{background:var(--cream);color:var(--deep);animation-delay:.12s}.block-muted{opacity:.87;animation-delay:.24s}.block-deep{background:#82b929;animation-delay:.36s}.art-note{position:absolute;right:-1%;top:20%;width:105px;height:105px;border-radius:50%;background:var(--cream);color:var(--deep);display:flex;align-items:center;justify-content:center;gap:7px;font-size:10px;line-height:1.3;transform:rotate(10deg);box-shadow:0 10px 30px #0003}.note-star{font-size:24px;color:#66a120}.art-caption{position:absolute;right:-4%;bottom:12%;writing-mode:vertical-rl;font-size:8px;letter-spacing:.18em;color:rgba(243,246,238,.4)}.hero-bottom{position:absolute;bottom:25px;left:7.2vw;right:7.2vw;display:flex;justify-content:space-between;font-size:8px;letter-spacing:.18em;color:rgba(243,246,238,.4)}.scroll-cue i{font-size:13px;color:var(--lime);font-style:normal;margin-left:8px}
+.section-pad{padding:112px 11vw}.section-kicker{font-size:9px;letter-spacing:.2em;font-weight:700;color:var(--lime-soft);display:flex;gap:15px;align-items:center}.section-kicker span{color:var(--lime);font-size:11px}.intro{background:var(--cream);color:var(--deep)}.intro .section-kicker{color:#718076}.intro-content{display:grid;grid-template-columns:1.15fr .85fr;gap:9%;margin-top:41px}.intro h2,.toolkit h2,.how h2{font:700 clamp(38px,5.3vw,70px)/1.01 var(--display);letter-spacing:-.045em;margin:0}.intro h2 em,.toolkit h2 em,.how h2 em{color:#62952b;font-weight:600}.intro-text{max-width:415px;padding-top:5px}.intro-text p,.how-intro{color:#52635a;font-size:14px;line-height:1.8;margin:0 0 16px}.arrow-link{display:inline-flex;gap:25px;align-items:center;margin-top:14px;color:var(--deep);font-weight:700;font-size:12px;text-decoration:none;border-bottom:1px solid #9caf8e;padding-bottom:9px}.arrow-link span{color:#649432;transition:transform .2s}.arrow-link:hover span{transform:translate(3px,-3px)}.problem-strip{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #d6ded1;margin-top:72px;padding-top:25px}.strip-item{display:flex;align-items:center;gap:14px;font-size:10px;line-height:1.65;color:#708076}.strip-item b{color:var(--deep);font-size:12px}.strip-icon{width:37px;height:37px;border:1px solid #c6d0bf;border-radius:50%;display:grid;place-items:center;color:#679637;font-size:16px}
+.toolkit{background:var(--deep)}.toolkit-heading{display:flex;justify-content:space-between;align-items:end;margin:36px 0 43px}.toolkit-heading p{max-width:230px;font-size:12px;line-height:1.7;color:rgba(243,246,238,.62);margin:0 0 5px}.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.feature-card{min-width:0;border:1px solid rgba(243,246,238,.16);border-radius:5px;padding:15px 15px 20px;transition:transform .25s,border-color .25s}.feature-card:hover{transform:translateY(-5px);border-color:var(--lime)}.feature-top{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.14em;color:rgba(243,246,238,.55)}.feature-top span+span{font-size:17px;color:var(--lime)}.feature-visual{height:160px;margin:19px 0 21px;position:relative;overflow:hidden;border-radius:3px;display:flex;flex-direction:column;justify-content:center}.brand-visual{background:#154a36;padding:20px}.mini-brand{font:900 43px/.9 var(--display);letter-spacing:-3px}.mini-brand span{color:var(--lime)}.swatch-row{display:flex;gap:4px;margin-top:18px}.swatch-row i{height:13px;width:25px;border-radius:2px;background:var(--lime)}.swatch-row i:nth-child(2){background:var(--cream)}.swatch-row i:nth-child(3){background:#8cab68}.swatch-row i:nth-child(4){background:#713a2c}.swatch-row i:nth-child(5){background:#e5aa64}.visual-label{font-size:8px;letter-spacing:.08em;opacity:.65;margin-top:14px}.web-visual{background:#d4dfcf;padding:0 13px 13px;color:var(--deep);justify-content:flex-start}.browser-bar{height:26px;border-bottom:1px solid #b9c8b5;display:flex;align-items:center;gap:4px}.browser-bar i{width:4px;height:4px;border-radius:50%;background:#92a58d}.browser-bar b{font-size:6px;font-weight:500;margin-left:8px;opacity:.6}.browser-body{flex:1;margin-top:13px;background:#f3f6ee;position:relative;padding:10px}.browser-title{font:700 21px/.88 var(--display);letter-spacing:-1px}.browser-title span{color:#81b33c}.browser-button{height:8px;width:43px;background:var(--lime);margin-top:11px;border-radius:2px}.browser-card{position:absolute;width:44px;height:55px;right:15px;bottom:0;border-radius:24px 24px 0 0;background:#9eb688}.people-visual{background:#e4ebdc;padding:16px;gap:9px;color:var(--deep)}.person-row{height:32px;background:#f8faf5;border-radius:3px;display:flex;align-items:center;padding:0 7px;gap:8px}.avatar{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:7px;color:var(--deep);font-weight:700}.avatar-a{background:#d8b8a0}.avatar-b{background:#d8db9a}.avatar-c{background:#b4c7dc}.person-lines{display:grid;gap:3px}.person-lines i{width:40px;height:3px;background:#c2cdc0;border-radius:2px}.person-lines i+ i{width:27px}.person-check{margin-left:auto;font-size:11px;color:#689834}.people-visual .visual-label{color:var(--deep);margin-top:1px}.money-visual{background:#cfff5c;color:var(--deep);padding:16px 14px}.money-label{font-size:8px;opacity:.68}.money-number{font:700 18px var(--body);margin-top:8px}.money-number span{font-size:9px;opacity:.6}.chart-bars{height:44px;display:flex;align-items:end;gap:4px;margin-top:9px;border-bottom:1px solid #719b2c}.chart-bars i{flex:1;background:#194531;border-radius:2px 2px 0 0;height:30%}.chart-bars i:nth-child(3n){height:67%}.chart-bars i:nth-child(4n){height:48%}.chart-bars i:nth-child(5n){height:90%}.chart-caption{font-size:6px;letter-spacing:.14em;margin-top:6px;opacity:.65}.feature-card h3{font:700 18px var(--display);margin:0 0 7px}.feature-card p{font-size:10px;line-height:1.7;color:rgba(243,246,238,.6);margin:0}
+.how{background:var(--paper);color:var(--deep)}.how .section-kicker{color:#718076}.how-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:12%;margin-top:43px}.how-intro{max-width:330px;margin-top:20px}.steps{list-style:none;margin:0;padding:0;border-top:1px solid #cad4c6}.steps li{padding:22px 0;border-bottom:1px solid #cad4c6;display:grid;grid-template-columns:45px 1fr 22px;gap:15px;align-items:start}.step-count{font-size:10px;color:#71944e;padding-top:4px}.steps h3{font:700 18px var(--display);margin:0 0 6px}.steps p{font-size:11px;color:#68776b;line-height:1.6;margin:0;max-width:360px}.step-mark{font-size:17px;color:#729d40}
+.closing{background:var(--lime);color:var(--deep);position:relative;overflow:hidden;text-align:center;padding-top:103px;padding-bottom:105px}.closing .eyebrow{justify-content:center;color:#426e22}.closing-spark{font-size:23px;color:#6f9b36}.closing h2{font:700 clamp(44px,7vw,88px)/.98 var(--display);letter-spacing:-.05em;margin:24px 0 17px}.closing h2 em{font-weight:600}.closing-copy{font-size:13px;color:#45602f}.button-dark{background:var(--deep);color:var(--cream);margin-top:17px}.button-dark:hover{background:var(--forest)}.closing-blocks{position:absolute;right:8%;bottom:-32px;width:110px;display:grid;grid-template-columns:1fr 1fr;gap:7px;transform:rotate(-12deg);opacity:.18}.closing-blocks i{aspect-ratio:1;background:var(--deep);border-radius:7px}.closing-blocks i:nth-child(2),.closing-blocks i:nth-child(3){background:var(--cream)}.site-footer{background:var(--deep);padding:43px 7.2vw;display:grid;grid-template-columns:1.1fr 1fr 1.3fr 1.4fr;gap:20px;align-items:center}.footer-brand{font-size:26px}.site-footer p{font-size:10px;line-height:1.6;color:rgba(243,246,238,.5);margin:0}.footer-links{display:flex;gap:19px}.footer-links a{font-size:9px;color:rgba(243,246,238,.6);text-decoration:none}.footer-links a:hover{color:var(--lime)}.copyright{justify-self:end;font-size:8px;color:rgba(243,246,238,.4)}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:rotate(0) translateY(0) scale(1)}}@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:900px){.site-header{padding:0 5vw}.hero{padding-left:7vw;padding-right:7vw}.hero-art{width:min(43vw,410px)}.section-pad{padding:88px 8vw}.feature-grid{grid-template-columns:repeat(2,1fr)}.feature-visual{height:190px}.feature-card p{font-size:11px}.site-footer{padding-left:6vw;padding-right:6vw;grid-template-columns:1fr 1fr}.copyright{justify-self:start}}
+@media(max-width:640px){html{scroll-padding-top:68px}.site-header{height:68px;padding:0 6vw}.brand{font-size:27px}.nav-toggle{border:0;background:none;padding:10px 0 10px 10px;display:grid;gap:5px;cursor:pointer}.nav-toggle span{width:23px;height:2px;background:var(--cream);transition:transform .2s}.nav-toggle[aria-expanded=true] span:first-child{transform:translateY(3.5px) rotate(45deg)}.nav-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}.site-nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--deep);padding:12px 6vw 24px;flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid var(--line)}.site-nav.is-open{display:flex}.site-nav a{padding:14px 0}.site-nav .nav-cta{text-align:center;margin-top:9px;padding:14px}.hero{min-height:auto;padding:71px 7vw 79px;grid-template-columns:1fr;gap:0;background:radial-gradient(ellipse at 70% 67%,#104333 0%,var(--deep) 57%)}.hero h1{font-size:clamp(68px,17vw,104px);margin:25px 0 22px}.hero-lede{font-size:14px;max-width:460px}.hero-actions{gap:17px;flex-wrap:wrap}.button{min-height:48px;padding:0 16px;gap:15px;font-size:11px}.text-link{font-size:11px}.hero-proof{margin-top:25px}.hero-art{width:min(80vw,370px);margin:26px auto 0}.block-grid{width:66%;gap:8px}.block{padding:12px;border-radius:12px}.block i{font-size:21px}.art-note{width:84px;height:84px;right:0;top:18%;font-size:8px}.note-star{font-size:19px}.art-caption{right:-1%;bottom:8%;font-size:6px}.hero-bottom{left:7vw;right:7vw;bottom:19px;font-size:7px}.section-pad{padding:72px 7vw}.intro-content{grid-template-columns:1fr;gap:24px;margin-top:29px}.intro h2,.toolkit h2,.how h2{font-size:clamp(39px,10vw,57px)}.intro-text{max-width:unset}.intro-text p,.how-intro{font-size:13px}.problem-strip{margin-top:42px;padding-top:19px;gap:13px}.strip-item{display:block;font-size:8px}.strip-icon{margin-bottom:9px;width:31px;height:31px}.strip-item b{font-size:10px}.toolkit-heading{display:block;margin:28px 0 30px}.toolkit-heading p{margin-top:14px}.feature-grid{gap:9px}.feature-card{padding:11px 10px 15px}.feature-visual{height:132px;margin:15px 0}.feature-card h3{font-size:15px}.feature-card p{font-size:9px}.feature-top{font-size:7px}.people-visual{padding:10px;gap:7px}.person-row{gap:5px;padding:0 5px}.person-lines i{width:29px}.person-lines i+i{width:19px}.money-visual{padding:10px}.money-number{font-size:14px}.chart-bars{height:35px}.mini-brand{font-size:36px}.brand-visual{padding:15px}.swatch-row{margin-top:12px}.web-visual{padding:0 8px 8px}.browser-title{font-size:18px}.how-layout{grid-template-columns:1fr;gap:35px;margin-top:29px}.steps li{grid-template-columns:32px 1fr 20px;padding:18px 0;gap:10px}.steps h3{font-size:16px}.steps p{font-size:10px}.closing{padding:75px 7vw 84px}.closing h2{font-size:clamp(46px,12vw,70px)}.closing-copy{font-size:12px}.closing-blocks{right:-17px;width:80px}.site-footer{padding:32px 7vw;gap:18px 10px}.footer-links{grid-column:1/-1;flex-wrap:wrap;gap:18px}.copyright{grid-column:1/-1;font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Five connected capability modules. */
+.feature-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.marketing-visual{background:#e8ffb0;color:var(--deep);padding:14px;justify-content:flex-start}
+.marketing-post{height:100%;background:var(--cream);padding:13px;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1;box-shadow:0 6px 18px #082a1f20}
+.post-label,.post-tag{font-size:12px;letter-spacing:.08em;color:#52635a}
+.marketing-post b{font:700 22px/.98 var(--display);letter-spacing:-.04em}
+.marketing-spark{position:absolute;right:16px;top:35px;color:#83ad43;font-size:38px;transform:rotate(12deg)}
+@media(max-width:1100px){.feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.marketing-visual{padding:10px}.marketing-post{padding:10px}.marketing-post b{font-size:18px}}
+
+/* Keep small labels and body copy readable at every viewport size. */
+.eyebrow,.section-kicker,.block span,.art-caption,.hero-bottom,.hero-proof,.strip-item,.feature-top,.visual-label,.money-label,.chart-caption,.step-count,.post-label,.post-tag,.not-found-footer,.error-code{font-size:12px}
+.site-nav a,.text-link,.arrow-link,.back-link,.footer-links a{font-size:14px}
+.intro-text p,.toolkit-heading p,.feature-card p,.how-intro,.steps p,.site-footer p,.closing-copy,.not-found-copy>p:not(.eyebrow){font-size:14px}
+.intro-text p,.toolkit-heading p,.feature-card p,.how-intro,.steps p,.site-footer p,.closing-copy,.not-found-copy>p:not(.eyebrow){color:rgba(243,246,238,.78)}
+.intro-text p,.how-intro{color:#52635a}
+.steps p{color:#59695d}
+.strip-item{color:#59695d}
+.button{font-size:14px}
+.closing-copy{color:#45602f}
+.art-note,.browser-bar b,.money-number span{font-size:12px}
+.feature-top{letter-spacing:.07em}
+.hero-proof,.art-caption,.hero-bottom,.toolkit-heading p,.feature-top,.feature-card p,.site-footer p,.footer-links a,.copyright,.error-code,.not-found-footer,.back-link{color:rgba(243,246,238,.72)}
+.feature-card p{color:rgba(243,246,238,.78)}
+.intro .section-kicker,.how .section-kicker{color:#59695d}
+@media(max-width:640px){.intro-text p,.how-intro,.steps p,.toolkit-heading p,.feature-card p,.site-footer p,.closing-copy,.not-found-copy>p:not(.eyebrow){font-size:14px}.strip-item{font-size:12px}.strip-item b{font-size:12px}.feature-card h3{font-size:16px}}
+  </style>
+  
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container header-container">
-            <a href="#" class="logo">
-                <i class="fas fa-robot"></i>
-                Afrevo<span>AI</span>
-            </a>
-            <button class="mobile-menu">
-                <i class="fas fa-bars"></i>
-            </button>
-            <nav>
-                <ul>
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#how-it-works">How It Works</a></li>
-                    <li><a href="#audience">Who It's For</a></li>
-                    <li><a href="#testimonials">Testimonials</a></li>
-                    <li><a href="#cta" class="btn btn-primary">Get Started</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Bocklo home">bockl<span>o</span><span class="brand-dot">.</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="about.html">About</a><a href="features.html">Features</a><a href="#how">How it works</a>
+      <a class="nav-cta" href="beta.html">Get beta access <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <i class="fas fa-star"></i>
-                    AI-Powered Business Assistant
-                </div>
-                <h1>Run and Grow Your Business with AI</h1>
-                <p>Afrevo AI is your personal business expert, marketing team, and customer support assistant — all in one powerful app. Start, manage, and scale your business even with no experience.</p>
-                <div class="hero-btns">
-                    <a href="#cta" class="btn btn-primary">
-                        <i class="fas fa-rocket"></i>
-                        Start Free Trial
-                    </a>
-                    <a href="#features" class="btn btn-secondary">
-                        <i class="fas fa-play-circle"></i>
-                        See How It Works
-                    </a>
-                </div>
-            </div>
-        </div>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✳</span> AI-powered business operating system</p>
+        <h1 id="hero-title">Your business.<br><span>In sync.</span></h1>
+        <p class="hero-lede">Create, run, automate and grow from one connected place. Bocklo brings your business together, then puts AI to work with the context behind it—so every part can work smarter.</p>
+        <div class="hero-actions"><a class="button button-lime" href="#get-started">Meet Bocklo <span aria-hidden="true">↗</span></a><a class="text-link" href="#how">See how it works <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-proof"><span class="proof-dot" aria-hidden="true"></span> One business context. More ways to move forward.</div>
+      </div>
+      <div class="hero-art" aria-label="Four connected Bocklo building blocks">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="block-grid"><div class="block block-lime"><span>01</span><b>Brand</b><i aria-hidden="true">✳</i></div><div class="block block-cream"><span>02</span><b>Web</b><i aria-hidden="true">↗</i></div><div class="block block-cream block-muted"><span>03</span><b>People</b><i aria-hidden="true">◌</i></div><div class="block block-lime block-deep"><span>04</span><b>Numbers</b><i aria-hidden="true">＋</i></div></div>
+        <div class="art-note"><span class="note-star">✳</span><span>Good things<br>work together.</span></div>
+        <span class="art-caption">THE BOCKLO WAY · EST. FOR WHAT’S NEXT</span>
+      </div>
+      <div class="hero-bottom"><span>BUILT FOR THE BIG PICTURE</span><span class="scroll-cue">SCROLL TO CONNECT <i aria-hidden="true">↓</i></span></div>
     </section>
 
-    <!-- Features Section -->
-    <section id="features" class="features">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-subtitle">Powerful Features</div>
-                <h2>What Afrevo AI Helps You Do</h2>
-                <p>From content creation to customer management, Afrevo AI handles the complex tasks so you can focus on growing your business.</p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <i class="fas fa-pen-fancy"></i>
-                    </div>
-                    <h3>Create Business Content Instantly</h3>
-                    <p>Generate professional content in seconds with our AI-powered tools:</p>
-                    <ul class="feature-list">
-                        <li>Social media posts & captions</li>
-                        <li>Flyers & advertisements</li>
-                        <li>Logos & business names</li>
-                        <li>Product descriptions</li>
-                    </ul>
-                </div>
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <i class="fas fa-comments"></i>
-                    </div>
-                    <h3>Reply to Customers Automatically</h3>
-                    <p>Never miss a customer interaction with 24/7 automated support:</p>
-                    <ul class="feature-list">
-                        <li>Answer customer messages</li>
-                        <li>Respond to complaints</li>
-                        <li>Handle frequently asked questions</li>
-                        <li>Give professional replies</li>
-                    </ul>
-                </div>
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <i class="fas fa-lightbulb"></i>
-                    </div>
-                    <h3>Get Expert Business Advice</h3>
-                    <p>Make informed decisions with AI-powered insights and guidance:</p>
-                    <ul class="feature-list">
-                        <li>Pricing suggestions</li>
-                        <li>Marketing ideas</li>
-                        <li>Growth strategies</li>
-                        <li>Steps to start or scale</li>
-                    </ul>
-                </div>
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <i class="fas fa-tasks"></i>
-                    </div>
-                    <h3>Manage Your Business in One Place</h3>
-                    <p>Streamline operations with all your business tools in one dashboard:</p>
-                    <ul class="feature-list">
-                        <li>Track orders & inventory</li>
-                        <li>Save customer details</li>
-                        <li>Plan your day & set reminders</li>
-                        <li>Organize tasks efficiently</li>
-                    </ul>
-                </div>
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <h3>Connect With Other Entrepreneurs</h3>
-                    <p>Join a thriving community of business owners to learn and grow together:</p>
-                    <ul class="feature-list">
-                        <li>Chat with other business owners</li>
-                        <li>Share ideas & ask questions</li>
-                        <li>Collaborate on projects</li>
-                        <li>Learn from collective experience</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+    <section class="intro section-pad" id="why">
+      <div class="section-kicker"><span>01</span> THE BIG PICTURE</div>
+      <div class="intro-content"><h2>One business.<br><em>Every part connected.</em></h2><div class="intro-text"><p>Branding, website, CRM, finance and marketing all shape the same business. Bocklo brings them into one connected operating system, so what happens in one area can help the others work better.</p><p>Its AI works from that shared business context—understanding your products, customers and activity to help you create, manage and automate the work in front of you. Less joining the dots by hand. More room to make the whole business grow.</p><a class="arrow-link" href="#toolkit">Explore the connected toolkit <span aria-hidden="true">↗</span></a></div></div>
+      <div class="problem-strip"><div class="strip-item"><span class="strip-icon">↗</span><span>Separate business tools<br><b>One connected system</b></span></div><div class="strip-item"><span class="strip-icon">⌁</span><span>Information in silos<br><b>Shared context for AI</b></span></div><div class="strip-item"><span class="strip-icon">◷</span><span>Work to join the dots<br><b>More room to grow</b></span></div></div>
     </section>
 
-    <!-- How It Works -->
-    <section id="how-it-works" class="how-it-works">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-subtitle">Simple Process</div>
-                <h2>How Afrevo AI Works</h2>
-                <p>Getting started with Afrevo AI takes just minutes, with no technical skills required.</p>
-            </div>
-            <div class="steps">
-                <div class="step fade-in">
-                    <div class="step-number">1</div>
-                    <h3>Sign Up</h3>
-                    <p>Create your account in minutes with our simple onboarding process.</p>
-                </div>
-                <div class="step fade-in">
-                    <div class="step-number">2</div>
-                    <h3>Set Up Your Business</h3>
-                    <p>Tell Afrevo AI about your business, goals, and preferences.</p>
-                </div>
-                <div class="step fade-in">
-                    <div class="step-number">3</div>
-                    <h3>Get AI Assistance</h3>
-                    <p>Start using Afrevo AI to handle tasks, create content, and engage customers.</p>
-                </div>
-                <div class="step fade-in">
-                    <div class="step-number">4</div>
-                    <h3>Scale Your Business</h3>
-                    <p>Watch your business grow with expert guidance and automation.</p>
-                </div>
-            </div>
-        </div>
+    <section class="toolkit section-pad" id="toolkit">
+      <div class="section-kicker"><span>02</span> THE TOOLKIT</div>
+      <div class="toolkit-heading"><h2>Five building blocks.<br><em>One connected business.</em></h2><p>Each module adds to a shared picture of your business. Bocklo’s AI can use that context to help every part work smarter.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card feature-brand"><div class="feature-top"><span>01 / BRANDING</span><span aria-hidden="true">✳</span></div><div class="feature-visual brand-visual"><div class="mini-brand">b<span>o</span>.</div><div class="swatch-row"><i></i><i></i><i></i><i></i><i></i></div><span class="visual-label">A brand that feels like you</span></div><h3>Make your mark</h3><p>Shape a brand around your business, then carry its voice and look across every connected touchpoint.</p></article>
+        <article class="feature-card feature-web"><div class="feature-top"><span>02 / WEBSITE</span><span aria-hidden="true">↗</span></div><div class="feature-visual web-visual"><div class="browser-bar"><i></i><i></i><i></i><b>bocklo.site</b></div><div class="browser-body"><div class="browser-title">Hello,<br>world<span>.</span></div><div class="browser-button"></div><div class="browser-card"></div></div></div><h3>Get out there</h3><p>Bring your business online with a website connected to what you offer and who you serve.</p></article>
+        <article class="feature-card feature-crm"><div class="feature-top"><span>03 / CRM</span><span aria-hidden="true">◌</span></div><div class="feature-visual people-visual"><div class="person-row"><span class="avatar avatar-a">A</span><span class="person-lines"><i></i><i></i></span><span class="person-check">✓</span></div><div class="person-row"><span class="avatar avatar-b">K</span><span class="person-lines"><i></i><i></i></span><span class="person-check">✓</span></div><div class="person-row"><span class="avatar avatar-c">M</span><span class="person-lines"><i></i><i></i></span><span class="person-check">↗</span></div><span class="visual-label">People are the point</span></div><h3>Know your people</h3><p>Keep customer details and conversations connected, so Bocklo can help you understand and serve them better.</p></article>
+        <article class="feature-card feature-finance"><div class="feature-top"><span>04 / FINANCE</span><span aria-hidden="true">＋</span></div><div class="feature-visual money-visual"><span class="money-label">A little more clarity</span><div class="money-number">₦ 2,480,000<span>.00</span></div><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="chart-caption">YOUR BUSINESS, AT A GLANCE</span></div><h3>Mind your numbers</h3><p>See financial activity in the context of the wider business, helping you spot what’s working and plan what’s next.</p></article>
+        <article class="feature-card feature-marketing"><div class="feature-top"><span>05 / MARKETING</span><span aria-hidden="true">✳</span></div><div class="feature-visual marketing-visual"><div class="marketing-post"><span class="post-label">YOUR NEXT POST</span><b>New in.<br>Made for you.</b><span class="post-tag">#BockloBusiness</span></div><div class="marketing-spark" aria-hidden="true">✳</div><span class="visual-label">Turn business context into your next idea</span></div><h3>Get the word out</h3><p>Use what Bocklo knows about your business to shape relevant content, campaigns and customer conversations.</p></article>
+      </div>
     </section>
 
-    <!-- Target Audience -->
-    <section id="audience" class="audience">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-subtitle">Perfect For</div>
-                <h2>Who Afrevo AI Is Made For</h2>
-                <p>Afrevo AI is designed for entrepreneurs at every stage, from idea to growth.</p>
-            </div>
-            <div class="audience-grid">
-                <div class="audience-item fade-in">Small Business Owners</div>
-                <div class="audience-item fade-in">Students Running a Hustle</div>
-                <div class="audience-item fade-in">Fashion Vendors</div>
-                <div class="audience-item fade-in">Hair & Beauty Businesses</div>
-                <div class="audience-item fade-in">Food Sellers</div>
-                <div class="audience-item fade-in">Online Stores</div>
-                <div class="audience-item fade-in">Freelancers</div>
-                <div class="audience-item fade-in">Startups</div>
-            </div>
-            <p style="text-align: center; margin-top: 2rem;">Anyone who wants to start, run, or grow a business easily.</p>
-        </div>
+    <section class="how section-pad" id="how">
+      <div class="section-kicker"><span>03</span> A BETTER WAY TO WORK</div>
+      <div class="how-layout"><div><h2>Small steps.<br><em>More in sync.</em></h2><p class="how-intro">No big-bang overhaul required. Bring the pieces together at a pace that makes sense for your business.</p><a class="arrow-link" href="#get-started">Let’s figure out your first step <span aria-hidden="true">↗</span></a></div><ol class="steps"><li><span class="step-count">01</span><div><h3>Start with your needs</h3><p>Tell us where the day-to-day feels harder than it should.</p></div><span class="step-mark">↗</span></li><li><span class="step-count">02</span><div><h3>Pick your building blocks</h3><p>Choose the essentials that will make the biggest difference.</p></div><span class="step-mark">＋</span></li><li><span class="step-count">03</span><div><h3>Connect and keep growing</h3><p>Bring more of your business together as the next chapter takes shape.</p></div><span class="step-mark">✳</span></li></ol></div>
     </section>
 
-    <!-- Testimonials -->
-    <section id="testimonials" class="testimonials">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-subtitle">Success Stories</div>
-                <h2>What Our Users Say</h2>
-                <p>Hear from entrepreneurs who have transformed their businesses with Afrevo AI.</p>
-            </div>
-            <div class="testimonials-grid">
-                <div class="testimonial-card fade-in">
-                    <div class="testimonial-text">
-                        "Afrevo AI helped me launch my fashion boutique in just two weeks. The content creation tools saved me hours each day, and the customer response automation doubled my sales!"
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">AO</div>
-                        <div class="author-info">
-                            <h4>Amara Okeke</h4>
-                            <p>Fashion Entrepreneur, Lagos</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card fade-in">
-                    <div class="testimonial-text">
-                        "As a student running a side business, I don't have much time or experience. Afrevo AI gave me the confidence and tools to manage everything professionally. The community feature is amazing!"
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">DK</div>
-                        <div class="author-info">
-                            <h4>David Kimani</h4>
-                            <p>Student Entrepreneur, Nairobi</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card fade-in">
-                    <div class="testimonial-text">
-                        "I've tried other business apps, but Afrevo AI understands the African market. The pricing suggestions and growth strategies are tailored to our context. My food business has grown 300% in 6 months!"
-                    </div>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">FA</div>
-                        <div class="author-info">
-                            <h4>Fatima Abubakar</h4>
-                            <p>Restaurant Owner, Accra</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <section class="closing section-pad" id="get-started"><div class="closing-spark" aria-hidden="true">✳</div><p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p><h2>Ready to get<br>your business <em>in sync?</em></h2><p class="closing-copy">Let’s make the moving parts feel like they belong together.</p><a class="button button-dark" href="mailto:hello@bocklo.com?subject=Let%E2%80%99s%20talk%20Bocklo">Let’s talk Bocklo <span aria-hidden="true">↗</span></a><div class="closing-blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section>
+  </main>
 
-    <!-- CTA Section -->
-    <section id="cta" class="cta">
-        <div class="container">
-            <div class="cta-container fade-in">
-                <h2>Ready to Transform Your Business?</h2>
-                <p>Join thousands of entrepreneurs using Afrevo AI to save time, attract more customers, and grow their businesses faster. Start your free trial today.</p>
-                <a href="#" class="btn btn-primary">
-                    <i class="fas fa-rocket"></i>
-                    Start Your Free Trial
-                </a>
-                <p style="margin-top: 1rem; font-size: 0.875rem;">No credit card required. 14-day free trial.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>Afrevo AI</h3>
-                    <p>Your smart digital assistant for business growth. Designed for African and global entrepreneurs.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-                <div class="footer-column">
-                    <h3>Product</h3>
-                    <ul>
-                        <li><a href="#features">Features</a></li>
-                        <li><a href="#how-it-works">How It Works</a></li>
-                        <li><a href="#audience">Who It's For</a></li>
-                        <li><a href="#">Pricing</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Company</h3>
-                    <ul>
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Support</h3>
-                    <ul>
-                        <li><a href="#">Help Center</a></li>
-                        <li><a href="#">Community</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Terms of Service</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2023 Afrevo AI. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Mobile menu toggle
-        document.querySelector('.mobile-menu').addEventListener('click', function() {
-            document.querySelector('nav ul').classList.toggle('show');
-        });
-
-        // Scroll animations
-        function checkVisibility() {
-            const elements = document.querySelectorAll('.fade-in');
-            elements.forEach(element => {
-                const position = element.getBoundingClientRect();
-                if (position.top < window.innerHeight - 100) {
-                    element.classList.add('visible');
-                }
-            });
-        }
-
-        // Initial check
-        checkVisibility();
-
-        // Check on scroll
-        window.addEventListener('scroll', checkVisibility);
-
-        // Header scroll effect
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(255, 255, 255, 0.98)';
-                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
-            } else {
-                header.style.background = 'rgba(255, 255, 255, 0.95)';
-                header.style.boxShadow = 'none';
-            }
-        });
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 100,
-                        behavior: 'smooth'
-                    });
-                    
-                    // Close mobile menu if open
-                    document.querySelector('nav ul').classList.remove('show');
-                }
-            });
-        });
-    </script>
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html" aria-label="Bocklo home">bockl<span>o</span><span class="brand-dot">.</span></a><p>Every part of your business,<br>clicked into one place.</p><div class="footer-links"><a href="about.html">About</a><a href="features.html">Features</a><a href="beta.html">Beta access</a><a href="mailto:team@bocklo.com">Contact</a></div><span class="copyright">© 2026 Bocklo. All rights reserved.</span></footer>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1a944a4d2a3a4e94b876bdedc1f0607b","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
